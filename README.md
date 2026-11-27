@@ -1,107 +1,44 @@
 # Retrieval Augmented Generation System
 
-A shared, reusable RAG platform for source ingestion, normalization, chunking, embeddings, indexing, retrieval, evaluation, provenance, and deterministic corpus management across multiple AI systems and domain-specific knowledge projects.
+This repository defines the intended home for reusable RAG infrastructure shared by projects such as CICS and Engineering RAG Corpus. Its current state is **architecture and repository reconstruction documentation**. The checkout contains a README and three reconstruction documents; it does not contain the shared RAG engine, adapters, or test suite described as future ownership.
 
-## Purpose
+## Purpose and boundary
 
-This repository is the canonical home for **generic Retrieval-Augmented Generation infrastructure** used across blAIne projects.
+The project is intended to own generic source and corpus manifests, normalization interfaces, chunking and embedding machinery, vector-store adapters, retrieval contracts, integrity checks, build receipts, and evaluation infrastructure. Consuming projects should own the meaning of their domain data, source-specific policy, and interpretation of retrieval results.
 
-It exists to prevent each consuming project from independently implementing its own chunking, embedding, indexing, retrieval, validation, and corpus-build machinery.
+- **CICS** owns conversation semantics, roles/timestamps, continuity, project identity, and governed artifact behavior.
+- **Engineering RAG Corpus** owns engineering-source registration, source authority, domain-specific normalization and chunking policy, and evaluation material.
+- This repository is intended to own reusable retrieval mechanics. The ownership boundary is documented; the implementation has not yet been consolidated here.
 
-The system owns **how RAG works**. Consumer projects own **what their information means and how their domain uses retrieval**.
+## Current repository contents
 
-## Core ownership
+- `README.md` — intended scope and ownership boundaries.
+- `docs/reconstruction/` — donor lineage, scope, and reconstruction notes for the CICS and Engineering RAG work.
 
-This repository is intended to own reusable capabilities including:
+There is no current implementation code or automated test suite in this checkout. Historical code and runtime data mentioned in reconstruction documents are evidence and potential donors, not executable capabilities of this repository.
 
-- source registration and portable provenance;
-- source/document/chunk manifests;
-- deterministic hashing and build identity;
-- normalization interfaces and parser contracts;
-- generic chunking framework and chunk records;
-- embedding generation and embedding manifests;
-- vector-store interfaces and adapters;
-- Qdrant integration;
-- lexical retrieval;
-- dense retrieval;
-- hybrid retrieval and ranking;
-- shared retrieval-result contracts;
-- corpus validation and integrity checks;
-- deterministic rebuild verification;
-- evaluation and regression infrastructure;
-- evidence-sufficiency and abstention primitives where they are domain-neutral;
-- portable build receipts and runtime/source separation;
-- APIs/interfaces used by RAG-consuming systems.
+## Development context
 
-## Consumer boundaries
+The shared boundary emerged while reconciling retrieval work that had accumulated inside CICS and Engineering RAG. The architecture decision is explicit that historical filesystem location does not determine final ownership, and that generic retrieval components should not be copied wholesale into CICS. This is a repository-boundary decision, not evidence that migration or integration has already happened. [See `docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md` and `docs/reconstruction/CICS_PROJECT_RECONSTRUCTION.md`.]
 
-### CICS
+The broader direction is human-led and AI-assisted: project objectives and ownership constraints are established and reviewed by Blaine; AI tools have contributed technical analysis, documentation, and implementation assistance across source projects. This repository itself currently demonstrates the architecture decision, not a completed RAG product.
 
-`chat_intelligence_and_continuity_system` consumes RAG capabilities but does not own their generic implementation.
+## Relationship and current status
 
-CICS retains ownership of:
+```text
+CICS ------------------+
+                       +--> intended shared RAG capability
+Engineering RAG -------+
+```
 
-- ChatGPT/conversation parsing semantics;
-- normalized conversation/message meaning;
-- conversation provenance and continuity;
-- decisions, reversals, contradictions, tasks, and timelines;
-- project/entity continuity derived from governed evidence;
-- CICS-specific retrieval policy and result interpretation;
-- artifact governance and continuity behavior.
+This is a target dependency relationship. No consumer integration is present in this repository. Corpus files, embeddings, vector database state, model weights, caches, and checkpoints are intended to remain external runtime data with portable provenance and build records.
 
-Generic embedding, indexing, vector-store, retrieval-engine, and corpus-build machinery belongs here instead.
+## Next work
 
-### Engineering RAG Corpus
+Before implementation is claimed, the donor repositories and lineages need a component-level inventory, ownership decisions, migration, stable interfaces, reproducible builds, and tests. Until then, describe this project as **documented architecture/reconstruction work; implementation not yet present here**.
 
-`engineering-rag-corpus` is a domain-specific consumer and corpus project.
+## References
 
-It retains ownership of:
-
-- engineering source registries;
-- engineering provenance and authority policy;
-- engineering-specific normalizers/parsers;
-- source-aware engineering chunking profiles;
-- engineering evaluation questions and holdouts;
-- engineering-specific evidence-sufficiency rules;
-- domain taxonomies and source promotion decisions;
-- the external engineering corpus and generated data.
-
-Generic embedding, indexing, retrieval, vector-store, manifest, and build infrastructure should migrate to or depend on this shared RAG system where practical.
-
-## Historical reconstruction
-
-This repository is not being designed from scratch without regard to prior work.
-
-Known historical donor lineages include generic RAG/corpus infrastructure recovered from:
-
-- historical `rag_project/cics/` tooling;
-- historical `rag_project/cics_v2/` deterministic corpus-control tooling;
-- historical `cics_v2/` and `rag_sources/` corpus work where it represents reusable RAG behavior rather than corpus data;
-- transitional generic RAG contracts recently reconstructed inside CICS;
-- generic infrastructure currently mixed into `engineering-rag-corpus`.
-
-Those sources are **donors**, not repositories to copy wholesale. Domain-specific CICS or Engineering RAG behavior must remain with its owning project.
-
-## Data boundary
-
-Large or mutable data does not belong in normal Git history.
-
-Examples that remain external/runtime data include:
-
-- raw source corpora;
-- acquired third-party repositories;
-- normalized document stores;
-- generated chunk payloads;
-- embedding matrices;
-- vector-database files and WAL/state;
-- model weights;
-- mutable checkpoints;
-- caches, logs, and virtual environments.
-
-Git should contain the reusable source code, schemas, portable configuration, tests, compact manifests/registries, evaluation definitions, architecture decisions, and reproducibility metadata necessary to rebuild and validate those external assets.
-
-## Reconstruction rule
-
-Before implementing new generic RAG functionality, recovered RAG lineages must be inventoried and classified component-by-component as reusable, adaptable, domain-specific, obsolete, generated/runtime-only, or historical evidence.
-
-The immediate task is therefore **RAG repository reconstruction and consolidation**, not a greenfield rewrite.
+- [`docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md`](docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md)
+- [`docs/reconstruction/CICS_PROJECT_RECONSTRUCTION.md`](docs/reconstruction/CICS_PROJECT_RECONSTRUCTION.md)
+- [`docs/reconstruction/CICS_EVIDENCE_INDEX.md`](docs/reconstruction/CICS_EVIDENCE_INDEX.md)
