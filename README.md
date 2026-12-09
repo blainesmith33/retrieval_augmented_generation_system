@@ -19,7 +19,7 @@ There is no current implementation code or automated test suite in this checkout
 
 ## Development context
 
-The shared boundary emerged while reconciling retrieval work that had accumulated inside CICS and Engineering RAG. The architecture decision is explicit that historical filesystem location does not determine final ownership, and that generic retrieval components should not be copied wholesale into CICS. This is a repository-boundary decision, not evidence that migration or integration has already happened. [See `docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md` and `docs/reconstruction/CICS_PROJECT_RECONSTRUCTION.md`.]
+The shared boundary emerged while reconciling retrieval work that had accumulated inside CICS and Engineering RAG. The architecture decision is explicit that historical filesystem location does not determine final ownership, and that generic retrieval components should not be copied wholesale into CICS. This is a repository-boundary decision, not evidence that migration or integration has already happened. See the reconstruction records linked below.
 
 The broader direction is human-led and AI-assisted: project objectives and ownership constraints are established and reviewed by Blaine; AI tools have contributed technical analysis, documentation, and implementation assistance across source projects. This repository itself currently demonstrates the architecture decision, not a completed RAG product.
 
@@ -39,6 +39,6 @@ Before implementation is claimed, the donor repositories and lineages need a com
 
 ## References
 
-- [`docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md`](docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md)
-- [`docs/reconstruction/CICS_PROJECT_RECONSTRUCTION.md`](docs/reconstruction/CICS_PROJECT_RECONSTRUCTION.md)
-- [`docs/reconstruction/CICS_EVIDENCE_INDEX.md`](docs/reconstruction/CICS_EVIDENCE_INDEX.md)
+- [Scope and donor inventory](docs/reconstruction/RAGS_RECONSTRUCTION_SCOPE_AND_DONOR_INVENTORY.md)
+- [Engineering RAG donor classification](docs/reconstruction/RAGS_ENGINEERING_RAG_DONOR_CLASSIFICATION.md)
+- [Session checkpoint](docs/reconstruction/RAGS_SESSION_CHECKPOINT_2026-08-25.md)
