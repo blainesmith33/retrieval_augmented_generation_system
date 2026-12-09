@@ -1,43 +1,33 @@
 # Retrieval Augmented Generation System
 
-This repository defines the intended home for reusable RAG infrastructure shared by projects such as CICS and Engineering RAG Corpus. Its current state is **architecture and repository reconstruction documentation**. The checkout contains a README and three reconstruction documents; it does not contain the shared RAG engine, adapters, or test suite described as future ownership.
+Reusable retrieval infrastructure for CICS and Engineering RAG Corpus. The initial Python runtime has been extracted from the validated CICS personal-chat pilot; consumer integration and equivalence testing are pending.
 
-## Purpose and boundary
+## Runtime
 
-The project is intended to own generic source and corpus manifests, normalization interfaces, chunking and embedding machinery, vector-store adapters, retrieval contracts, integrity checks, build receipts, and evaluation infrastructure. Consuming projects should own the meaning of their domain data, source-specific policy, and interpretation of retrieval results.
+- `src/rags/embedding.py`: BGE windowed CLS embedding with normalized float32 output.
+- `src/rags/lexical.py`: SQLite FTS5 keyword search.
+- `src/rags/vector_store.py`: persistent local Qdrant build, reopen verification and exact dense retrieval.
+- `src/rags/fusion.py`: reciprocal rank fusion via Qdrant Client.
+- `tests/`: synthetic lexical and vector round-trip tests.
 
-- **CICS** owns conversation semantics, roles/timestamps, continuity, project identity, and governed artifact behavior.
-- **Engineering RAG Corpus** owns engineering-source registration, source authority, domain-specific normalization and chunking policy, and evaluation material.
-- This repository is intended to own reusable retrieval mechanics. The ownership boundary is documented; the implementation has not yet been consolidated here.
+Install and test in an isolated Python environment:
 
-## Current repository contents
-
-- `README.md` — intended scope and ownership boundaries.
-- `docs/reconstruction/` — donor lineage, scope, and reconstruction notes for the CICS and Engineering RAG work.
-
-There is no current implementation code or automated test suite in this checkout. Historical code and runtime data mentioned in reconstruction documents are evidence and potential donors, not executable capabilities of this repository.
-
-## Development context
-
-The shared boundary emerged while reconciling retrieval work that had accumulated inside CICS and Engineering RAG. The architecture decision is explicit that historical filesystem location does not determine final ownership, and that generic retrieval components should not be copied wholesale into CICS. This is a repository-boundary decision, not evidence that migration or integration has already happened. See the reconstruction records linked below.
-
-The broader direction is human-led and AI-assisted: project objectives and ownership constraints are established and reviewed by Blaine; AI tools have contributed technical analysis, documentation, and implementation assistance across source projects. This repository itself currently demonstrates the architecture decision, not a completed RAG product.
-
-## Relationship and current status
-
-```text
-CICS ------------------+
-                       +--> intended shared RAG capability
-Engineering RAG -------+
+```bash
+python -m pip install -e '.[embedding]'
+python -m unittest discover -s tests -v
 ```
 
-This is a target dependency relationship. No consumer integration is present in this repository. Corpus files, embeddings, vector database state, model weights, caches, and checkpoints are intended to remain external runtime data with portable provenance and build records.
+Model files are supplied externally; the embedding function accepts a configured ONNX session and tokenizer. The runtime does not download models or contain personal corpus data.
 
-## Next work
+## Ownership
 
-Before implementation is claimed, the donor repositories and lineages need a component-level inventory, ownership decisions, migration, stable interfaces, reproducible builds, and tests. Until then, describe this project as **documented architecture/reconstruction work; implementation not yet present here**.
+RAGS owns generic embedding, indexing, retrieval, integrity and evaluation infrastructure. CICS owns conversation semantics, provenance, section/language policy and conversational context reconstruction. Engineering RAG Corpus owns engineering source interpretation and domain policy. Corpus data, model weights, embeddings and vector state remain external.
 
-## References
+## Status
+
+Initial runtime extraction only. The donor CICS pilot passed 311 tests, but shared-package tests and byte-equivalence replay have not yet been executed. Evidence sufficiency, consumer integration and full-scale validation remain pending. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## Reconstruction records
 
 - [Scope and donor inventory](docs/reconstruction/RAGS_RECONSTRUCTION_SCOPE_AND_DONOR_INVENTORY.md)
 - [Engineering RAG donor classification](docs/reconstruction/RAGS_ENGINEERING_RAG_DONOR_CLASSIFICATION.md)
