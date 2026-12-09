@@ -1,11 +1,11 @@
 # PROJECT_STATUS — retrieval_augmented_generation_system
 
-Reviewed: 2026-12-08.
+Updated 2026-12-08.
 
-## Current state and next work
+## Current checkpoint
 
-Architecture/reconstruction documentation only. August 25 checkpoint records paused consolidation, R2/R3 and Engineering RAG donor lineages and transitional CICS candidates. No canonical engine or tests tracked. Next: consolidate strongest existing generic components rather than redesign, establish stable interfaces and tests before removing consumer-owned transitional code. Runtime corpus and vector data remain external.
+Initial executable shared runtime extracted from the CICS 50-conversation pilot at CICS commit `663a1ef`. Modules in `src/rags` provide BGE windowed embedding, SQLite FTS5 retrieval, persistent local Qdrant indexing and verification, exact dense search and reciprocal rank fusion. Package configuration and synthetic lexical/vector tests are tracked. Private questions, manifests, model weights and corpus data are excluded.
 
-## Verification scope
+## Verification and remaining work
 
-Static review of main tree and documentation. No runtime tests or external operational verification performed. No implementation or authorization changes made. See [README.md](README.md).
+The donor pilot passed 311 CICS tests and deterministic replay. The extracted shared package has not yet been executed against the donor artifacts; equivalence is not established. Next run synthetic tests, compare shared outputs against sealed pilot outputs, integrate the CICS adapter without changing source semantics, then evaluate evidence sufficiency on fresh supported and unsupported questions. Full corpus processing remains pending. The historical reconstruction documents remain authoritative for ownership boundaries.
